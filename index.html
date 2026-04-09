@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta name="theme-color" content="#f8d7da">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gali Skin Therapy & Beauty</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* הוספת קו דקורטיבי מתחת לכותרות */
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--dark-pink);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+/* ריווח עדין בין האותיות לכותרת ה-Hero */
+.hero-title {
+    letter-spacing: 2px;
+}
+        :root {
+            --beauty-pink: #f8d7da;
+            --dark-pink: #d63384;
+            --soft-bg: #fffcfc;
+            --text-gray: #555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--text-gray);
+        }
+
+        /* Hero Section */
+        /* עיצוב אזור התמונה הגדולה */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 85vh; /* תופס 100% מגובה המסך של המשתמש */
+            background: url('https://scontent.ftlv20-1.fna.fbcdn.net/v/t39.30808-6/469449482_544793551713438_3576094516106331143_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=53a332&_nc_ohc=a9xfsOyWnpkQ7kNvwG8jIrQ&_nc_oc=AdqO0iV_X7EFa8TuxCaZmVfanYZeqfazoTvXcRubkSjOQwnPmFgtcdPFtakFujIE-Ak&_nc_zt=23&_nc_ht=scontent.ftlv20-1.fna&_nc_gid=G9QOlFnw4of1PO6UPwSH-Q&_nc_ss=7a389&oh=00_Af0sUxwOS7qth-GKqtfkH22BxTzsBctVzTxArij8ecTPxA&oe=69DDD2E4') center/cover no-repeat; /* התמונה נשארת במרכז ומכסה הכל */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        /* שכבת הצללה כהה עדינה כדי שהטקסט יבלוט */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* 0.4 זה חוזק ההצללה - אפשר לשנות */
+            z-index: 1;
+        }
+
+        /* מוודא שהתוכן יהיה מעל ההצללה */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4.5rem; /* כותרת גדולה ומרשימה */
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            color: var(--dark-pink);
+            font-weight: 700;
+            font-size: 3.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Cards & Services */
+        .service-card {
+            border: none;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: white;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background-color: var(--beauty-pink);
+            color: var(--dark-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+        }
+
+        /* Gallery */
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-pink" href="#" style="color: var(--dark-pink);">GALI BEAUTY</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#services">טיפולים</a>
+                <a class="nav-link" href="#gallery">גלריה</a>
+                <a class="nav-link" href="#contact">צור קשר</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content container">
+            <h1 class="hero-title">Gali Skin Therapy</h1>
+            <p class="fs-3 fw-light">טיפולי פנים מתקדמים וחוויית יופי מעולם אחר</p>
+            <a href="#contact" class="btn btn-danger btn-lg mt-4 px-5 rounded-pill shadow">לקביעת תור ייעוץ</a>
+        </div>
+    </header>
+
+    <div id="services" class="container py-5">
+        <h2 class="text-center mb-5 fw-bold">הטיפולים שלנו</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card service-card p-4">
+                    <div class="icon-circle"><i class="fas fa-sparkles"></i></div>
+                    <h4>טיפולי פנים</h4>
+                    <p>ניקוי עמוק, החדרת לחות וטיפול באקנה בשיטות המתקדמות ביותר.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card p-4">
+                    <div class="icon-circle"><i class="fas fa-magic"></i></div>
+                    <h4>אנטי אייג'ינג</h4>
+                    <p>טשטוש קמטים וחידוש עור הפנים למראה צעיר ורענן.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card service-card p-4">
+                    <div class="icon-circle"><i class="fas fa-eye"></i></div>
+                    <h4>עיצוב גבות</h4>
+                    <p>התאמת מבנה הגבה לתווי הפנים שלך ברמת דיוק מקסימלית.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">תוצאות מדברות בעד עצמן</h2>
+            <div class="row g-3">
+                <div class="col-md-4"><img src="https://scontent.ftlv20-2.fna.fbcdn.net/v/t39.30808-6/476944183_591639957028797_4802663388587797689_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_ohc=OQeUBjMCA44Q7kNvwFjc-Ni&_nc_oc=AdqpOhHSIDHsWLUqb_NHeJgtEQwoxL5EyYZD-7C2vAA7VKMYQ-oFlVtnSBbnAX72COI&_nc_zt=23&_nc_ht=scontent.ftlv20-2.fna&_nc_gid=77v8HM-XtDK4fZ18KZWcFw&_nc_ss=7a389&oh=00_Af2zYR_FTEG-sbOFeFlvQyfzGGKJtQqjSfKnc6HS04490Q&oe=69DDB44D" class="gallery-img" alt="עבודה 1"></div>
+                <div class="col-md-4"><img src="https://scontent.ftlv20-2.fna.fbcdn.net/v/t39.30808-6/476974932_591640090362117_4388644645956998542_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7b2446&_nc_ohc=e1IoCsgpBdAQ7kNvwEpML_8&_nc_oc=AdqY7uHCuGc2Ddhyyt8574BbNKCtmnb2hEjj5w-rIi2dpqNSWeo03RtYVNOYC9X1hy0&_nc_zt=23&_nc_ht=scontent.ftlv20-2.fna&_nc_gid=49uFwKz_0qoFSuWfCNpRuQ&_nc_ss=7a389&oh=00_Af1LGNW0cblAcyvvSsX6SgOwcvuG-FzPDiSjzv9_FPJEaA&oe=69DDCBCC" class="gallery-img" alt="עבודה 2"></div>
+                <div class="col-md-4"><img src="https://scontent.ftlv20-3.fna.fbcdn.net/v/t39.30808-6/476965466_591638610362265_9114367002752307775_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_ohc=7udA1iTMf7MQ7kNvwH7zALd&_nc_oc=Adp9jWyam3cdEceQEfRI7vfdrvwwtVCWW15_5CFlof-Y8Ukux-iZ-KEQt--vR8esEvY&_nc_zt=23&_nc_ht=scontent.ftlv20-3.fna&_nc_gid=TA1Ixrf4qexsxMOxZdXkRA&_nc_ss=7a389&oh=00_Af2q_WDwOp49UqSuguS5lLNnD2ig5d2dcBui194nc0M_kA&oe=69DDB08E" class="gallery-img" alt="עבודה 3"></div>
+            </div>
+        </div>
+    </div>
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">מה הלקוחות מספרות</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 border-0 shadow-sm rounded-4 text-center bg-light">
+                    <div class="text-warning mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic">"גלי פשוט קוסמת! העור שלי מעולם לא נראה זוהר יותר. ממליצה בחום על טיפול הפנים העמוק."</p>
+                    <h6 class="fw-bold">— מיכל כהן</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border-0 shadow-sm rounded-4 text-center bg-light">
+                    <div class="text-warning mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic">"מקצועיות ברמה הכי גבוהה שיש. הקליניקה נקייה, נעימה והתוצאות פשוט מדהימות."</p>
+                    <h6 class="fw-bold">— דנה לוי</h6>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border-0 shadow-sm rounded-4 text-center bg-light">
+                    <div class="text-warning mb-2">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic">"הגעתי לעיצוב גבות ויצאתי עם חיוך ענק. דיוק מושלם ויחס אישי ומלטף."</p>
+                    <h6 class="fw-bold">— שירן אברהם</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <footer id="contact" class="text-center">
+        <div class="container">
+            <h3>Gali Skin Therapy & Beauty</h3>
+            <p class="mt-3">מחכה לך בקליניקה - #כתובת#</p>
+            <div class="fs-2 my-4">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>© 2026 כל הזכויות שמורות לגלי קוסמטיקה</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/972123456789" class="whatsapp-float">
+        <i class="fab fa-whatsapp me-2"></i> דברי איתי בוואטסאפ
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
